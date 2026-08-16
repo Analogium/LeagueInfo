@@ -1,0 +1,21 @@
+# Tests run on H2 in PostgreSQL compatibility mode so the suite needs no Docker
+# daemon. Production always runs the same Flyway migrations against Postgres.
+spring:
+  datasource:
+    url: jdbc:h2:mem:leagueinfo;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ''
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: dGVzdC1vbmx5LXNlY3JldC1mb3ItdW5pdC10ZXN0cy0zMmJ5dGVzLW1pbmltdW0=
+    expiration-seconds: 3600
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000

@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-hextech-950: #050d19;
+  --color-hextech-900: #0a1428;
+  --color-hextech-800: #0f2038;
+  --color-hextech-700: #1c3a5e;
+  --color-gold-400: #c8aa6e;
+  --color-gold-300: #f0e6d2;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-hextech-950);
+  color: var(--color-gold-300);
+}
